@@ -1,3 +1,4 @@
+# Hoe de temperatuur en luchtvochtigheid meten en doorsturen?
 Probeer eerst een commando te maken genaamd 'meting'. Volg de uitleg "Hoe een bot commando aanmaken voor Discord?" om dit te doen.
 Als dit gedaan is kunnen we binnen dit commando de meting uitvoeren en het resultaat doorsturen. Om de metingen uit te voeren maken we gebruik van een DHT11 sensor. Deze sensor kan zowel de temperatuur als de luchtvochtigheid meten.
 
