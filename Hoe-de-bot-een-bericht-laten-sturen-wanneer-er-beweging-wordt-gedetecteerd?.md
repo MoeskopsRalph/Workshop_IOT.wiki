@@ -10,12 +10,12 @@ pir_sensor = 26 #GPIO voor pir sensor
 GPIO.setup(pir_sensor, GPIO.IN, GPIO.PUD_DOWN) #voor ruis weg te werken
 current_state = 0
 ```
-De volgende stap is het stukje code schrijven dat een bericht stuurt naar de server bij beweging. 
+De volgende stap is het stukje code schrijven dat een bericht stuurt naar de server bij beweging. Het is belangrijk dat je bij bot.get_channel() je channel ID van de serverkanaal waar de bot actief is plaatst. Hoe je aan deze ID geraakt is terug te vinden in de main readme op Github. 
 ```python
 #Stuurt "motion detected" bij beweging
 async def motionDetection():
     await bot.wait_until_ready()
-    channel = bot.get_channel(823209053072523287) # replace with channel ID that you want to send to
+    channel = bot.get_channel(CHANNEL ID) # replace with channel ID that you want to send to
     msg_sent = False
 
     while True:
@@ -34,3 +34,7 @@ async def motionDetection():
         await asyncio.sleep(1)
 ```
 
+De laatste regel die moet toegevoegd worden is een lijn code dat er voor zorgt dat de bovenstaande code blijft herhalen. Dit is belangrijk want je wilt natuurlijk dat je code blijft werken tot de bot uitgezet wordt. Moest deze lijn er niet staan zou de code één keer doorlopen worden bij opstart en dan nooit meer, is er dan beweging voor de sensor zal dit niet gedetecteerd worden want die code is immers als afgelopen. 
+```python
+bot.loop.create_task(motionDetection())
+```
