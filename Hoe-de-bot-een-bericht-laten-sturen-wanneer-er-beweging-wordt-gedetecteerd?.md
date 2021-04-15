@@ -34,7 +34,7 @@ async def motionDetection():
         await asyncio.sleep(1)
 ```
 
-De laatste regel die moet toegevoegd worden is een lijn code dat er voor zorgt dat de bovenstaande code blijft herhalen. Dit is belangrijk want je wilt natuurlijk dat je code blijft werken tot de bot uitgezet wordt. Moest deze lijn er niet staan zou de code één keer doorlopen worden bij opstart en dan nooit meer, is er dan beweging voor de sensor zal dit niet gedetecteerd worden want die code is immers als afgelopen. 
+De laatste regel die moet toegevoegd worden is een lijn code dat er voor zorgt dat de bovenstaande code blijft herhalen. Deze regel komt helemaal onderaan de code. Dit is belangrijk want je wilt natuurlijk dat je code blijft werken totdat de bot wordt uitgezet. Moest deze lijn er niet staan zou de code één keer doorlopen worden bij opstart en dan nooit meer, is er dan beweging voor de sensor zal dit niet gedetecteerd worden want die code is immers als afgelopen. 
 ```python
 bot.loop.create_task(motionDetection())
 ```
