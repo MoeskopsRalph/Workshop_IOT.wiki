@@ -1,7 +1,12 @@
 # Hoe de bot een bericht laten sturen wanneer er beweging wordt gedetecteerd?
 De bot moet een bericht kunnen sturen wanneer er beweging wordt gedetecteerd door de bewegingssensor. Dit betekend dat er deze keer geen commando moet worden aangemaakt. Want het is deze keer niet een lid op de server maar de bot zelf die bepaalt wanneer er een bericht gestuurd moet worden. Om beweging te kunnen detecteren zal er gebruikt gemaakt worden van de PIR bewegingssensor. 
 
-De eerste stap in de code is het declareren van de  bewegingssensor. Merk op dat de sensor op pin 26 is de declareert (pin 26 is waar de sensor op het PCB aangesloten is): 
+De eerste stap is het vastzetten van het channel ID. Dit is het ID van het serverkanaal waar de bot actief is. Hoe je aan deze ID geraakt is terug te vinden in de main readme op Github. 
+```python
+CHANNEL_ID = PlaatsChannel_IdHier
+```
+
+Het volgende stukje code is het declareren van de bewegingssensor. Merk op dat de sensor op pin 26 is de declareert (pin 26 is waar de sensor op het PCB aangesloten is): 
 ```python
 #PIR declareren
 GPIO.setmode(GPIO.BCM)
@@ -10,12 +15,12 @@ pir_sensor = 26 #GPIO voor pir sensor
 GPIO.setup(pir_sensor, GPIO.IN, GPIO.PUD_DOWN) #voor ruis weg te werken
 current_state = 0
 ```
-De volgende stap is het stukje code schrijven dat een bericht stuurt naar de server bij beweging. Het is belangrijk dat je bij bot.get_channel() je channel ID van de serverkanaal waar de bot actief is plaatst. Hoe je aan deze ID geraakt is terug te vinden in de main readme op Github. 
+De derde stap is het stukje code schrijven dat een bericht stuurt naar de server bij beweging.
 ```python
 #Stuurt "motion detected" bij beweging
 async def motionDetection():
     await bot.wait_until_ready()
-    channel = bot.get_channel(CHANNEL ID) # replace with channel ID that you want to send to
+    channel = bot.get_channel(CHANNEL_ID)
     msg_sent = False
 
     while True:
