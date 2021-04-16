@@ -44,5 +44,4 @@ De laatste regel die moet toegevoegd worden is een lijn code dat er voor zorgt d
 bot.loop.create_task(motionDetection())
 ```
 **📙 Uitbreiding**
-
-Telkens proberen te achterhalen wat je channel ID is, kan vervelend zijn. Daarom kun je eens proberen een functie te zoeken die zelf het channel ID zoekt a.d.h.v. de naam van het channel waar de bot actief is. 
+*Telkens proberen te achterhalen wat je channel ID is, kan vervelend zijn. Daarom kun je eens proberen een functie te zoeken die zelf het channel ID zoekt a.d.h.v. de naam van het channel waar de bot actief is. 
