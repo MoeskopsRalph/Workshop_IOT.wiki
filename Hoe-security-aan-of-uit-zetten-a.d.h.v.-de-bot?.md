@@ -1,6 +1,6 @@
 # Hoe security aan-uit zetten a.d.h.v. de bot?
 
-Als we de wiki "Hoe de bot een bericht laten sturen wanneer er beweging wordt gedetecteerd?" gelezen hebben merken we op dat er geen commando gebruikt wordt om de bewegingsdetectie aan of uit te zetten. Daarom wordt in dit wiki uitgelegd hoe je de bewegingsdetectie in/uit kunt schakelen. 
+Als we de wiki "Hoe de bot een bericht laten sturen wanneer er beweging wordt gedetecteerd?" gelezen hebben merken we op dat er geen commando gebruikt wordt om de bewegingsdetectie aan of uit te zetten. Daarom wordt in deze wiki uitgelegd hoe je de bewegingsdetectie in/uit kunt schakelen. 
 
 Eerst moeten we een commando aanmaken die het de beveiliging in/uit schakelt. Dit stukje code controleert ook of de beveiliging al actief is. Dan print hij "Alarm is al ingeschakeld". 
 ```python
