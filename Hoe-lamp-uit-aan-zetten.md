@@ -35,4 +35,4 @@ async def schakelaar(ctx, switch : str):
         await ctx.send('Commando niet herkend: gebruik gesloten/open')
 ```
 
-Als je het commando "gesloten" geeft terwijl de relais al gesloten is heeft het geen nut om deze commando opnieuw uit te voeren en krijg je het bericht "RELAIS Is Al Gesloten!" terug. hetzelfde geldt als je "open" stuurt als de relais al open is
+Als je het commando "gesloten" geeft terwijl de relais al gesloten is heeft het geen nut om deze commando opnieuw uit te voeren en krijg je het bericht "RELAIS Is Al Gesloten!" terug. hetzelfde geldt als je "open" stuurt als de relais al open is.
